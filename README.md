@@ -1,73 +1,97 @@
-# Web Url:
-https://moviereviews-ait.herokuapp.com/
+# Movie Reviews App
 
-# Getting Started with Create React App
+> Discover movies, save favorites, and explore film details in a clean React app.
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+![Screenshot](./public/screenshot.png)
 
-## Available Scripts
+**Live:** https://moviereviews-ait.herokuapp.com/
+**Status:** Production
 
-In the project directory, you can run:
+## Why this project
 
-### `npm start`
+This app exists to help movie fans browse film recommendations and manage a personal watchlist. It is targeted at casual viewers who want a lightweight movie discovery experience with favorites, search, and detail pages, without needing a heavy streaming service interface.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Tech stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- React 18
+- Create React App
+- Firebase Web SDK v9
+- React Router v6
+- Recoil for state management
+- Bootstrap 5 for responsive layout
+- Recoil Persist for local storage persistence
 
-### `npm test`
+## Key technical decisions
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Used React Router v6 for declarative page navigation and detail routing.
+- Kept global state in Recoil to share movie lists, favorites, and auth state cleanly across pages.
+- Integrated Firebase for user sign-in/sign-up flows and persisted favorites data.
+- Built with Create React App to simplify the development and deployment pipeline for a small production app.
 
-### `npm run build`
+## Getting started
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm install
+npm run dev
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Available scripts:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- `npm run dev` — starts the development server
+- `npm run build` — builds the production bundle
+- `npm start` — serves the built app from the `build` folder
 
-### `npm run eject`
+## Project structure
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```
+public/
+  index.html            # SPA entrypoint
+  manifest.json         # PWA metadata
+  robots.txt            # crawler rules
+src/
+  App.js               # main application layout and routes
+  App.css              # shared app styles
+  index.js             # app bootstrap
+  config/
+    FirebaseConfig.js   # Firebase initialization
+  components/
+    Footer.js          # page footer
+    Header.js          # top navigation
+    LeftNav.js         # sidebar filters/nav
+    Rating.js           # reusable rating display
+    RightNav.js         # cart/favorite panel
+    SearchBar.js        # search input component
+  pages/
+    Cart.js            # user cart page
+    Cinema.js          # cinema-themed page
+    Details.js         # movie detail page
+    Experiences.js     # experience-focused page
+    Home.js            # landing page
+    Movies.js          # movie browse page
+    Profile.js         # user profile page
+    Signin.js          # sign-in screen
+    Signout.js         # sign-out screen
+    Signup.js         # sign-up screen
+  states/
+    movies.js          # Recoil state for movies and favorites
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## What I learned
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- How to structure a small React SPA with reusable components and page routing.
+- How to wire Firebase auth into a React app and keep user state in sync.
+- How to use Recoil to manage cross-page state without prop drilling.
+- Practical tradeoffs around using Create React App for fast builds versus customizing bundling.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## What I’d improve next
 
-## Learn More
+- Replace Create React App with Vite for faster local startup and smaller dev tooling overhead.
+- Add automated tests for critical pages and auth flows.
+- Improve accessibility and keyboard navigation across the app.
+- Add real API data for movie listings instead of static JSON files.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Credits
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Built with React, Firebase, Recoil, and Bootstrap.
+- Inspired by simple movie browsing and review apps.
+- Screenshots and mock content created during project development.
